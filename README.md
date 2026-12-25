@@ -15,7 +15,7 @@ mail <EMAIL_1>
 Send *that* to the model. When it answers with placeholders, restore the real values:
 
 ```console
-$ aiscrub restore -c      # reads the answer from the clipboard, writes it back restored
+$ aiscrub restore -c
 ```
 
 ## Why
@@ -28,25 +28,34 @@ placeholder, so the model's answer stays coherent, and the mapping lets you undo
 
 ```bash
 pipx install git+https://github.com/optimization222/aiscrub
-# or just: curl -O https://raw.githubusercontent.com/optimization222/aiscrub/main/aiscrub.py && python3 aiscrub.py --help
+```
+
+Or download the single file:
+
+```bash
+curl -O https://raw.githubusercontent.com/optimization222/aiscrub/main/aiscrub.py && python3 aiscrub.py --help
 ```
 
 ## Usage
 
-```bash
-aiscrub scrub file.txt          # file -> stdout
-cat log | aiscrub scrub         # stdin -> stdout
-aiscrub scrub -c                # clipboard -> clipboard (macOS, Wayland, X11, Windows)
-aiscrub restore -c              # undo, using the last mapping
-aiscrub scrub --keep -c         # keep placeholders stable across several pastes
-aiscrub show                    # list placeholders from the last run (values stay hidden)
-```
+| Command | What it does |
+| --- | --- |
+| `aiscrub scrub file.txt` | Scrub a file and print the result |
+| `cat log \| aiscrub scrub` | Scrub stdin |
+| `aiscrub scrub -c` | Scrub the clipboard |
+| `aiscrub restore -c` | Restore values in the clipboard |
+| `aiscrub scrub --keep -c` | Keep placeholders stable across pastes |
+| `aiscrub show` | List placeholders, values stay hidden |
 
 ## What it catches
 
-Private key blocks · AWS keys · GitHub tokens · OpenAI/Anthropic keys · Slack tokens ·
-JWTs · Bearer/Basic auth · credentials in URLs · emails · IPv4 · phone numbers ·
-`password=` / `token:` / `api_key=` style assignments.
+- **Generic:** private key blocks, JWTs, Bearer/Basic auth, credentials in URLs, `password=` / `token:` / `api_key=` assignments
+- **Personal data:** emails, IPv4 addresses, phone numbers
+- **Cloud and AI:** AWS, Google, OpenAI, Anthropic, Hugging Face, Cloudflare, DigitalOcean, Vault, Databricks, Supabase
+- **Payments:** Stripe, Shopify, Square
+- **Code and packages:** GitHub, GitLab, npm, PyPI, RubyGems, Docker Hub, NuGet
+- **Messaging and email:** Slack, Telegram, Discord, SendGrid, Twilio, Mailgun
+- **Dev tools:** Linear, Sentry, Grafana
 
 ## Security notes
 
